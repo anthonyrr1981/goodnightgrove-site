@@ -242,3 +242,6 @@ th { font-family: var(--sans); font-weight: 600; background: rgba(0, 0, 0, .04);
   .glance { background: #fff; color: #000; border: 1px solid #999; }
   .glance h2, .glance strong { color: #000; }
 }
+
+/* the story behind the headline */
+.home .lines p.story, .lines p.story { font-size: .95rem; margin-top: .75rem; opacity: .85; }
