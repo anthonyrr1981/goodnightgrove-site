@@ -1,0 +1,198 @@
+/* Goodnight Grove website: one shared stylesheet. No external fonts, scripts or trackers.
+   Colors match the app (app/lib/ui/design.dart): night ink, paper, lantern. */
+
+:root {
+  --ink: #1B2030;          /* night sky background */
+  --ink-deep: #141826;
+  --ink-soft: #262C40;
+  --paper: #EFE9DC;        /* story-paper cards */
+  --paper-edge: #D9D1BF;
+  --lantern: #F2D27A;      /* warm accents on ink */
+  --moon-text: #E8E3D6;    /* body text on ink */
+  --moon-soft: #B9B4A8;    /* quieter text on ink */
+  --pencil: #2A2A2E;       /* body text on paper */
+  --pencil-soft: #55524C;
+  --ember: #7A4E0E;        /* links on paper (5:1+ contrast on paper) */
+  --mark: #F7E3A6;         /* draft / lawyer highlight on paper */
+  --serif: Baskerville, "Baskerville Old Face", "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --radius: 14px;
+  --max: 46rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 8%, rgba(242, 210, 122, .55), transparent 60%),
+    radial-gradient(1px 1px at 28% 22%, rgba(232, 227, 214, .5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 71% 6%, rgba(232, 227, 214, .45), transparent 60%),
+    radial-gradient(1px 1px at 86% 18%, rgba(242, 210, 122, .5), transparent 60%),
+    radial-gradient(1px 1px at 52% 13%, rgba(232, 227, 214, .35), transparent 60%),
+    radial-gradient(1px 1px at 93% 34%, rgba(232, 227, 214, .3), transparent 60%),
+    radial-gradient(1px 1px at 6% 40%, rgba(232, 227, 214, .3), transparent 60%);
+  background-repeat: no-repeat;
+  background-size: 100% 60rem;
+  color: var(--moon-text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* ---------- Accessibility helpers ---------- */
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--lantern); color: var(--ink);
+  padding: .6rem 1rem; border-radius: 8px; font-weight: 600; z-index: 10;
+}
+.skip-link:focus { top: 1rem; }
+
+a { color: var(--lantern); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--lantern); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem .5rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: .6rem;
+  color: var(--moon-text); text-decoration: none;
+  font-family: var(--serif); font-size: 1.5rem; letter-spacing: .01em;
+}
+.brand svg { flex: none; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+.site-nav a { color: var(--moon-soft); text-decoration: none; font-size: .95rem; padding: .3rem 0; display: inline-block; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--lantern); }
+.site-nav a[aria-current="page"] { border-bottom: 2px solid var(--lantern); }
+
+/* ---------- Layout ---------- */
+main { max-width: 64rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+.narrow { max-width: var(--max); margin-left: auto; margin-right: auto; }
+
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: normal; line-height: 1.2; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.3rem); margin: 1.5rem 0 .5rem; color: var(--moon-text); }
+.lede { font-size: 1.2rem; color: var(--moon-soft); max-width: 38rem; margin-top: 0; }
+
+/* ---------- Paper cards ---------- */
+.paper {
+  background: var(--paper);
+  color: var(--pencil);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  box-shadow: 0 1px 0 var(--paper-edge), 0 14px 40px rgba(0, 0, 0, .35);
+  margin: 1.5rem 0;
+}
+.paper h1 { color: var(--pencil); margin-top: 0; font-size: clamp(1.9rem, 5vw, 2.6rem); }
+.paper h2 { font-size: 1.6rem; margin: 2.2rem 0 .6rem; padding-top: 1.2rem; border-top: 1px solid var(--paper-edge); }
+.paper h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.paper h3 { font-size: 1.25rem; margin: 1.6rem 0 .4rem; }
+.paper h4 { font-size: 1.1rem; margin: 1.2rem 0 .3rem; }
+.paper a { color: var(--ember); }
+.paper :focus-visible { outline-color: var(--ember); }
+.paper p, .paper li { max-width: 42rem; }
+.paper code { font-size: .88em; background: rgba(0, 0, 0, .06); padding: .05em .3em; border-radius: 4px; overflow-wrap: anywhere; }
+.paper hr { border: 0; border-top: 1px solid var(--paper-edge); margin: 2rem 0; }
+.paper blockquote { margin: 1.2rem 0; padding: .9rem 1.2rem; border-left: 4px solid var(--paper-edge); background: rgba(0, 0, 0, .03); border-radius: 0 10px 10px 0; }
+.meta { color: var(--pencil-soft); font-size: .95rem; }
+
+/* "Privacy at a glance" and other highlight boxes */
+.glance {
+  background: var(--ink); color: var(--moon-text);
+  border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0;
+}
+.glance h2, .glance h3 { color: var(--lantern); border: 0; padding: 0; margin: 0 0 .5rem; font-size: 1.4rem; }
+.glance a { color: var(--lantern); }
+.glance ul { padding-left: 1.2rem; margin: .5rem 0 0; }
+.glance li { margin: .35rem 0; }
+.glance strong { color: #FFFFFF; font-weight: 600; }
+
+/* Draft notices and legal placeholders: visible on purpose until the lawyer signs off */
+.draft-banner {
+  background: var(--lantern); color: var(--ink); text-align: center;
+  padding: .55rem 1rem; font-size: .92rem; font-weight: 600;
+}
+mark.todo { background: var(--mark); color: var(--pencil); padding: .05em .3em; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+mark.placeholder { background: transparent; color: inherit; border-bottom: 2px dashed currentColor; padding: 0 .1em; }
+
+/* ---------- Tables (each row becomes a small block on phones) ---------- */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; -webkit-overflow-scrolling: touch; }
+.table-wrap:focus-visible { outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--paper-edge); }
+th { font-family: var(--sans); font-weight: 600; background: rgba(0, 0, 0, .04); }
+@media (max-width: 40rem) {
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tr { padding: .6rem 0; border-bottom: 2px solid var(--paper-edge); }
+  td { padding: .2rem 0; border: 0; overflow-wrap: anywhere; }
+  td::before { content: attr(data-label) ": "; font-weight: 600; }
+}
+
+/* ---------- Home page ---------- */
+.hero { padding: 2rem 0 1rem; display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 52rem) { .hero { grid-template-columns: 1.2fr 1fr; } }
+.hero .email { display: inline-block; padding: .5rem 0; overflow-wrap: anywhere; }
+.hero-art { width: 100%; max-width: 26rem; justify-self: center; }
+.tagline { font-family: var(--serif); color: var(--lantern); font-size: 1.15rem; margin: 0; }
+
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.grid .paper { margin: 0; }
+.grid .paper h3 { margin-top: 0; font-size: 1.35rem; }
+
+.section-title { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 3rem 0 1rem; color: var(--moon-text); }
+.section-title small { display: block; font-family: var(--sans); font-size: 1rem; color: var(--moon-soft); margin-top: .3rem; }
+
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.steps li { background: var(--ink-soft); border-radius: var(--radius); padding: 1.1rem 1.2rem 1.2rem; counter-increment: step; }
+.steps li::before {
+  content: counter(step); display: inline-grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--lantern); color: var(--ink); font-family: var(--serif); font-size: 1.1rem; margin-bottom: .5rem;
+}
+.steps strong { display: block; font-family: var(--serif); font-weight: normal; font-size: 1.2rem; color: var(--moon-text); }
+.steps span { color: var(--moon-soft); }
+
+.promise { list-style: none; padding: 0; margin: 0; }
+.promise li { padding: .45rem 0 .45rem 1.8rem; position: relative; }
+.promise li::before { content: ""; position: absolute; left: .2rem; top: .95rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--lantern); box-shadow: 0 0 10px rgba(242, 210, 122, .6); }
+
+.price { font-family: var(--serif); font-size: 1.6rem; margin: .25rem 0; }
+.fine { font-size: .9rem; color: var(--pencil-soft); }
+
+.waitlist { text-align: center; }
+.waitlist .paper { max-width: 38rem; margin: 1rem auto; }
+.waitlist .email { font-family: var(--serif); font-size: clamp(1.2rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
+
+/* ---------- FAQ ---------- */
+.faq details { border-bottom: 1px solid var(--paper-edge); padding: .4rem 0; }
+.faq summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; padding: .6rem 0; list-style-position: outside; }
+.faq details[open] summary { color: var(--ember); }
+.faq details > *:not(summary) { margin-left: .2rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  max-width: 64rem; margin: 0 auto; padding: 2rem 1rem 3rem;
+  color: var(--moon-soft); font-size: .92rem; border-top: 1px solid var(--ink-soft);
+}
+.site-footer ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.site-footer a { color: var(--moon-soft); display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.site-footer a:hover { color: var(--lantern); }
+
+@media (max-width: 30rem) {
+  body { font-size: 1rem; }
+  .brand { font-size: 1.3rem; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .site-header, .site-footer, .skip-link, .draft-banner { display: none; }
+  .paper { box-shadow: none; padding: 0; }
+  .glance { background: #fff; color: #000; border: 1px solid #999; }
+  .glance h2, .glance strong { color: #000; }
+}
