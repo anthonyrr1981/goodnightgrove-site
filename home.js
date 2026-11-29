@@ -3,14 +3,25 @@
   const art = document.querySelector('.home .art');
   if (!art || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box = art.querySelector('.mossbie');
-  const face = box.querySelector('.face');
   const fly = art.querySelector('.fly');
   const wings = fly.querySelector('img');
-  const src = n => window.FACES ? window.FACES[n] : `face-${n}.webp`;
-  const names = ['base', 'right', 'up', 'upleft', 'eep', 'brave', 'happy'];
-  const loaded = Promise.all(names.map(n => { const i = new Image(); i.src = src(n); return i.decode().catch(() => {}); }));
+  // The faces sit over the picture, whose own face is "base". One that fails
+  // to load is never shown, so there is no broken-picture box.
+  const overlays = {};
+  const loaded = Promise.all(['right', 'up', 'upleft', 'eep', 'brave', 'happy'].map(n => {
+    const i = new Image(493, 425);
+    i.className = 'face';
+    i.alt = '';
+    i.src = `face-${n}.webp`;
+    return i.decode().then(() => { i.hidden = true; box.append(i); overlays[n] = i; }, () => {});
+  }));
   let shown = 'base';
-  const show = n => { if (n !== shown) { shown = n; face.src = src(n); } };
+  const show = n => {
+    if (n === shown) return;
+    if (overlays[shown]) overlays[shown].hidden = true;
+    if (overlays[n]) overlays[n].hidden = false;
+    shown = n;
+  };
 
   // Butterfly path: [seconds, x, y, tilt] with x, y as fractions of Mossbie's picture.
   // null x means "its own resting spot".

@@ -116,6 +116,7 @@ th { font-weight: 600; background: rgba(51, 35, 28, .07); }
 .home .mossbie { position: relative; width: 92%; margin: 0 auto; transform-origin: 50% 96%; }
 .home .mossbie .troll { width: 100%; }
 .home .mossbie .face { position: absolute; left: 28.1%; top: 12.431%; width: 49.3%; }
+.home .mossbie .face[hidden] { display: none; }
 .home .fly { position: absolute; width: 27%; right: 0; top: 4%; z-index: 1; }
 .home .fly .butterfly { width: 100%; transform: rotate(18deg); }
 .home .art.live { cursor: pointer; -webkit-tap-highlight-color: transparent; }
