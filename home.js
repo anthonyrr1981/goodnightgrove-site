@@ -2,7 +2,9 @@
 // or stops it while it plays. He blinks a few times after the first play, then stays still.
 (() => {
   const art = document.querySelector('.home .art');
-  if (!art || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Reduced motion is checked again whenever it changes, not only at load.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!art || calm.matches) return;
   const box = art.querySelector('.mossbie');
   const fly = art.querySelector('.fly');
   const wings = fly.querySelector('img');
@@ -78,7 +80,7 @@
     box.classList.toggle('eep', s > 3.9 && s < 5.2);
     frame = requestAnimationFrame(tick);
   };
-  const play = () => { stop(); measure(); playing = true; frame = requestAnimationFrame(tick); };
+  const play = () => { stop(); if (calm.matches) return; measure(); playing = true; frame = requestAnimationFrame(tick); };
   // The first play waits a moment; a tap before then counts as the visitor's choice.
   let autoplay = 0, chosen = false;
   const toggle = () => { chosen = true; clearTimeout(autoplay); if (playing) stop(); else play(); };
@@ -86,7 +88,7 @@
   // A few blinks while he rests, then none (motion that never ends is tiring).
   let blinks = 3;
   const blink = () => setTimeout(() => {
-    if (start === null && shown === 'base' && !document.hidden) {
+    if (start === null && shown === 'base' && !document.hidden && !calm.matches) {
       blinks--;
       show('eep');
       setTimeout(() => { if (start === null) show('base'); }, 140);
@@ -103,5 +105,6 @@
   // (Only a width change moves things; phones also "resize" while scrolling.)
   let width = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (playing) stop(); } });
+  calm.addEventListener('change', () => { if (calm.matches) { clearTimeout(autoplay); stop(); } });
   loaded.then(() => { if (!chosen) autoplay = setTimeout(play, 700); blink(); });
 })();
