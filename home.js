@@ -1,4 +1,5 @@
-// Mossbie and the butterfly: plays once, rests on today's picture, tap to see it again.
+// Mossbie and the butterfly: plays once, rests on today's picture. A tap plays it again,
+// or stops it while it plays. He blinks a few times after the first play, then stays still.
 (() => {
   const art = document.querySelector('.home .art');
   if (!art || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -32,7 +33,7 @@
   ];
   const faces = [[0, 'base'], [1.7, 'up'], [2.5, 'upleft'], [3.9, 'eep'], [5.6, 'upleft'], [6.2, 'brave'], [7.0, 'happy'], [8.5, 'upleft'], [9.2, 'up'], [9.7, 'base']];
   const END = 10.0;
-  let start = null, frame = 0, rest = null;
+  let start = null, frame = 0, rest = null, playing = false;
 
   const measure = () => {
     fly.style.transform = '';
@@ -56,6 +57,7 @@
 
   const stop = () => {
     cancelAnimationFrame(frame);
+    playing = false;
     start = null;
     fly.style.transform = '';
     wings.style.transform = '';
@@ -76,21 +78,30 @@
     box.classList.toggle('eep', s > 3.9 && s < 5.2);
     frame = requestAnimationFrame(tick);
   };
-  const play = () => { stop(); measure(); frame = requestAnimationFrame(tick); };
+  const play = () => { stop(); measure(); playing = true; frame = requestAnimationFrame(tick); };
+  // The first play waits a moment; a tap before then counts as the visitor's choice.
+  let autoplay = 0, chosen = false;
+  const toggle = () => { chosen = true; clearTimeout(autoplay); if (playing) stop(); else play(); };
 
+  // A few blinks while he rests, then none (motion that never ends is tiring).
+  let blinks = 3;
   const blink = () => setTimeout(() => {
-    if (start === null && shown === 'base' && !document.hidden) { show('eep'); setTimeout(() => { if (start === null) show('base'); }, 140); }
-    blink();
+    if (start === null && shown === 'base' && !document.hidden) {
+      blinks--;
+      show('eep');
+      setTimeout(() => { if (start === null) show('base'); }, 140);
+    }
+    if (blinks > 0) blink();
   }, 3500 + Math.random() * 3000);
 
   art.classList.add('live');
   art.setAttribute('role', 'button');
   art.setAttribute('tabindex', '0');
-  art.setAttribute('aria-label', 'Mossbie, a round mossy troll in a red scarf, watching a small butterfly. Play the animation again.');
-  art.addEventListener('click', play);
-  art.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+  art.setAttribute('aria-label', 'Mossbie, a round mossy troll in a red scarf, watching a small butterfly. Tap to play or stop the animation.');
+  art.addEventListener('click', toggle);
+  art.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
   // (Only a width change moves things; phones also "resize" while scrolling.)
   let width = innerWidth;
-  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (start !== null) stop(); } });
-  loaded.then(() => { setTimeout(play, 700); blink(); });
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; if (playing) stop(); } });
+  loaded.then(() => { if (!chosen) autoplay = setTimeout(play, 700); blink(); });
 })();
