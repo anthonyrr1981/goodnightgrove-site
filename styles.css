@@ -148,4 +148,5 @@ th { font-weight: 600; background: rgba(51, 35, 28, .07); }
 }
 
 /* the story behind the headline */
+.home .lines p.mom { font-size: .98rem; margin-top: .6rem; font-style: italic; }
 .home .lines p.story, .lines p.story { font-size: .95rem; margin-top: .75rem; opacity: .85; }
