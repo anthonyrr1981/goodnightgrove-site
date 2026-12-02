@@ -124,8 +124,10 @@ th { font-weight: 600; background: rgba(51, 35, 28, .07); }
 .home .art.live { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .home .mossbie.eep { animation: eep .16s linear infinite; }
 @keyframes eep { 0%, 100% { transform: scale(1.025, .965); } 25% { transform: scale(1.025, .965) translateX(-3px); } 75% { transform: scale(1.025, .965) translateX(3px); } }
-.home .chip { display: inline-block; font-weight: 700; border-radius: 99px; padding: 9px 20px; background: var(--cocoa); color: #FFF3E2; }
-.home .noads { margin-top: 12px; font-weight: 600; }
+/* Plain words, not a button (nothing to tap yet). */
+.home .soonline { font-weight: 700; font-size: 1.12rem; }
+.home .free { margin-top: 12px; font-weight: 600; }
+.home .noads { margin-top: 2px; font-weight: 600; }
 .home .hear { margin-top: 6px; font-size: .98rem; }
 .home .hear a { font-weight: 600; display: inline-block; padding: 8px 0; overflow-wrap: anywhere; }
 @media (min-width: 860px) {
